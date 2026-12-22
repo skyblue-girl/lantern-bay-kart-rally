@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Bay Kart Rally</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" hidden>
+    <div id="hud-left" class="panel">
+      <div id="hud-pos">4<span class="ord">th</span><span class="of"> / 8</span></div>
+      <div id="hud-lap">LAP 1 / 3</div>
+      <div id="hud-gap"></div>
+    </div>
+
+    <div id="hud-top" class="panel">
+      <div id="hud-time">0:00.00</div>
+      <div id="hud-best">best lap —</div>
+    </div>
+
+    <div id="hud-standings" class="panel"></div>
+
+    <div id="hud-minimap" class="panel">
+      <canvas id="minimap" width="216" height="156"></canvas>
+      <div class="map-label">LANTERN BAY CIRCUIT</div>
+    </div>
+
+    <div id="hud-right">
+      <div id="item-slot" title="Click or press Space to use your item">
+        <div id="item-icon">?</div>
+        <div id="item-name">no item</div>
+        <div id="item-key">SPACE / CLICK</div>
+      </div>
+      <div id="speedo" class="panel">
+        <div id="speed-num">0</div>
+        <div id="speed-unit">km/h</div>
+        <div id="speed-bar"><div id="speed-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="toast" hidden></div>
+    <div id="countdown" hidden>3</div>
+    <div id="banner" hidden></div>
+  </div>
+
+  <!-- Title / start -->
+  <section id="title-screen">
+    <div class="title-card">
+      <div class="title-kicker">🏮 SUNSET GRAND PRIX · 8 RACERS · 3 LAPS</div>
+      <h1>Lantern Bay<br><span>Kart Rally</span></h1>
+      <p class="tagline">Eight karts, one lantern-lit island circuit, and a
+        finish line you can cross first. Grab the glowing crates, spend
+        your item at the perfect moment, and out-drive seven rivals
+        through the palm bends and the harbour hairpin.</p>
+      <ul class="controls">
+        <li><b>W A S D</b> / <b>← ↑ ↓ →</b> — drive &amp; steer</li>
+        <li><b>Shift</b> — drift (sparks = style, grip = optional)</li>
+        <li><b>Space</b> / <b>click</b> — use item: 🚀 Comet Boost ·
+            🫧 Tide Shield · 🦑 Ink Slick</li>
+        <li><b>P</b> pause · <b>R</b> restart · <b>M</b> mute</li>
+      </ul>
+      <button id="start-btn" type="button">🏁 Start Race</button>
+      <div class="title-foot">Keyboard + mouse · plays offline · no downloads</div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" hidden>
+    <div class="results-card">
+      <div id="results-kicker">🏁 FINISH</div>
+      <h2 id="results-title">You win!</h2>
+      <div id="results-sub"></div>
+      <table id="results-table"></table>
+      <button id="again-btn" type="button">↻ Race Again</button>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" hidden>
+    <div class="pause-card">
+      <h2>Paused</h2>
+      <button id="resume-btn" type="button">▶ Resume</button>
+      <button id="restart-btn" type="button">↻ Restart Race</button>
+    </div>
+  </section>
+
+  <div id="corner-btns">
+    <button id="mute-btn" type="button" title="Mute (M)">🔊</button>
+    <button id="pause-btn" type="button" title="Pause (P)">⏸</button>
+  </div>
+</main>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
